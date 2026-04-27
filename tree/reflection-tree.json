@@ -1,0 +1,438 @@
+[
+  {
+    "id": "START",
+    "parentId": null,
+    "type": "start",
+    "text": "Good evening. Take a breath — the day is almost done. Let's spend a few minutes looking back at it before you close out.",
+    "options": [],
+    "target": "A0_OPEN",
+    "signal": null
+  },
+  {
+    "id": "A0_OPEN",
+    "parentId": "START",
+    "type": "question",
+    "text": "One word — how would you describe today?",
+    "options": ["Tough", "Productive", "Messy", "Decent"],
+    "target": "A0_DEC",
+    "signal": null
+  },
+  {
+    "id": "A0_DEC",
+    "parentId": "A0_OPEN",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Tough|Messy", "target": "A1_Q_HARD", "signal": "axis1_external"},
+      {"condition": "answer=Productive|Decent", "target": "A1_Q_GOOD", "signal": "axis1_internal"}
+    ]
+  },
+  {
+    "id": "A1_Q_HARD",
+    "parentId": "A0_DEC",
+    "type": "question",
+    "text": "You said \"{A0_OPEN.answer}\". When things started going sideways, what was your first move?",
+    "options": [
+      "Looked for the one thing I could actually do something about",
+      "Pushed through and hoped it would sort itself out",
+      "Waited to see what would happen",
+      "Got stuck — I couldn't really move forward"
+    ],
+    "target": "A1_DEC_HARD",
+    "signal": null
+  },
+  {
+    "id": "A1_DEC_HARD",
+    "parentId": "A1_Q_HARD",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Looked for the one thing I could actually do something about", "target": "A1_Q2", "signal": "axis1_internal"},
+      {"condition": "answer=Pushed through and hoped it would sort itself out", "target": "A1_Q2", "signal": "axis1_internal"},
+      {"condition": "answer=Waited to see what would happen", "target": "A1_Q2", "signal": "axis1_external"},
+      {"condition": "answer=Got stuck — I couldn't really move forward", "target": "A1_Q2", "signal": "axis1_external"}
+    ]
+  },
+  {
+    "id": "A1_Q_GOOD",
+    "parentId": "A0_DEC",
+    "type": "question",
+    "text": "You said \"{A0_OPEN.answer}\". What was the main reason it went that way?",
+    "options": [
+      "I planned well and stayed focused",
+      "Things just lined up — could've gone either way",
+      "My team or someone else carried a lot of it",
+      "A mix of both, honestly"
+    ],
+    "target": "A1_DEC_GOOD",
+    "signal": null
+  },
+  {
+    "id": "A1_DEC_GOOD",
+    "parentId": "A1_Q_GOOD",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=I planned well and stayed focused", "target": "A1_Q2", "signal": "axis1_internal"},
+      {"condition": "answer=A mix of both, honestly", "target": "A1_Q2", "signal": "axis1_internal"},
+      {"condition": "answer=Things just lined up — could've gone either way", "target": "A1_Q2", "signal": "axis1_external"},
+      {"condition": "answer=My team or someone else carried a lot of it", "target": "A1_Q2", "signal": "axis1_external"}
+    ]
+  },
+  {
+    "id": "A1_Q2",
+    "parentId": null,
+    "type": "question",
+    "text": "Think back to a specific moment today where you made a call — even a small one. How aware were you of it as a choice?",
+    "options": [
+      "I made it deliberately and knew why",
+      "I made it, but only realised it was a choice looking back",
+      "I reacted — I'm not sure it counted as a real decision",
+      "I don't think I had a moment like that today"
+    ],
+    "target": "A1_DEC2",
+    "signal": null
+  },
+  {
+    "id": "A1_DEC2",
+    "parentId": "A1_Q2",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=I made it deliberately and knew why", "target": "A1_REF_INT", "signal": "axis1_internal"},
+      {"condition": "answer=I made it, but only realised it was a choice looking back", "target": "A1_REF_INT", "signal": "axis1_internal"},
+      {"condition": "answer=I reacted — I'm not sure it counted as a real decision", "target": "A1_REF_EXT", "signal": "axis1_external"},
+      {"condition": "answer=I don't think I had a moment like that today", "target": "A1_REF_EXT", "signal": "axis1_external"}
+    ]
+  },
+  {
+    "id": "A1_REF_INT",
+    "parentId": "A1_DEC2",
+    "type": "reflection",
+    "text": "You stayed in the driver's seat today — even when things felt uncertain. Agency doesn't mean everything goes right. It means you kept finding the next move instead of waiting for one to appear.",
+    "options": [],
+    "target": "BRIDGE_1_2",
+    "signal": null
+  },
+  {
+    "id": "A1_REF_EXT",
+    "parentId": "A1_DEC2",
+    "type": "reflection",
+    "text": "There's probably a version of today where you had more control than it felt like in the moment. That's not a criticism — it's actually something to work with. The gap between 'things happening to me' and 'me navigating things' is exactly where focus matters tomorrow.",
+    "options": [],
+    "target": "BRIDGE_1_2",
+    "signal": null
+  },
+  {
+    "id": "BRIDGE_1_2",
+    "parentId": null,
+    "type": "bridge",
+    "text": "Let's shift slightly. We've been looking at how you handled the day — now let's look at what you gave to it.",
+    "options": [],
+    "target": "A2_OPEN",
+    "signal": null
+  },
+  {
+    "id": "A2_OPEN",
+    "parentId": "BRIDGE_1_2",
+    "type": "question",
+    "text": "Think of one real interaction today — a conversation, something you helped with, a task you handed off. What kind of energy did you bring to it?",
+    "options": [
+      "I put in more than I strictly needed to",
+      "I did what was expected — no more, no less",
+      "I was going through the motions a bit",
+      "I was waiting for some kind of acknowledgment that didn't come"
+    ],
+    "target": "A2_DEC_OPEN",
+    "signal": null
+  },
+  {
+    "id": "A2_DEC_OPEN",
+    "parentId": "A2_OPEN",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=I put in more than I strictly needed to", "target": "A2_Q_CONTRIB", "signal": "axis2_contribution"},
+      {"condition": "answer=I did what was expected — no more, no less", "target": "A2_Q_CONTRIB", "signal": "axis2_contribution"},
+      {"condition": "answer=I was going through the motions a bit", "target": "A2_Q_ENTITLE", "signal": "axis2_entitlement"},
+      {"condition": "answer=I was waiting for some kind of acknowledgment that didn't come", "target": "A2_Q_ENTITLE", "signal": "axis2_entitlement"}
+    ]
+  },
+  {
+    "id": "A2_Q_CONTRIB",
+    "parentId": "A2_DEC_OPEN",
+    "type": "question",
+    "text": "Was there something you did today that no one will notice or give you credit for?",
+    "options": [
+      "Yes — and I'm fine with that",
+      "Yes — and if I'm honest, part of me wanted the acknowledgment",
+      "Not really, I mostly stuck to my own lane",
+      "I don't think so"
+    ],
+    "target": "A2_DEC_CONTRIB",
+    "signal": null
+  },
+  {
+    "id": "A2_DEC_CONTRIB",
+    "parentId": "A2_Q_CONTRIB",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Yes — and I'm fine with that", "target": "A2_Q2", "signal": "axis2_contribution"},
+      {"condition": "answer=Yes — and if I'm honest, part of me wanted the acknowledgment", "target": "A2_Q2", "signal": "axis2_entitlement"},
+      {"condition": "answer=Not really, I mostly stuck to my own lane", "target": "A2_Q2", "signal": "axis2_contribution"},
+      {"condition": "answer=I don't think so", "target": "A2_Q2", "signal": "axis2_contribution"}
+    ]
+  },
+  {
+    "id": "A2_Q_ENTITLE",
+    "parentId": "A2_DEC_OPEN",
+    "type": "question",
+    "text": "When you think about the recognition you got (or didn't get) today, how does it sit with you?",
+    "options": [
+      "I got fair credit for what I put in",
+      "I worked hard and it mostly went unnoticed",
+      "I'm not sure the effort-to-recognition ratio was balanced",
+      "I didn't really think about it"
+    ],
+    "target": "A2_DEC_ENTITLE",
+    "signal": null
+  },
+  {
+    "id": "A2_DEC_ENTITLE",
+    "parentId": "A2_Q_ENTITLE",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=I got fair credit for what I put in", "target": "A2_Q2", "signal": "axis2_contribution"},
+      {"condition": "answer=I didn't really think about it", "target": "A2_Q2", "signal": "axis2_contribution"},
+      {"condition": "answer=I worked hard and it mostly went unnoticed", "target": "A2_Q2", "signal": "axis2_entitlement"},
+      {"condition": "answer=I'm not sure the effort-to-recognition ratio was balanced", "target": "A2_Q2", "signal": "axis2_entitlement"}
+    ]
+  },
+  {
+    "id": "A2_Q2",
+    "parentId": null,
+    "type": "question",
+    "text": "Did you help someone today with something that cost you real time or energy — without being asked?",
+    "options": [
+      "Yes, genuinely",
+      "Technically yes, but it was partly self-interest",
+      "No — I was too stretched myself",
+      "No, and I'm slightly uncomfortable sitting with that"
+    ],
+    "target": "A2_DEC2",
+    "signal": null
+  },
+  {
+    "id": "A2_DEC2",
+    "parentId": "A2_Q2",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Yes, genuinely", "target": "A2_REF_CONTRIB", "signal": "axis2_contribution"},
+      {"condition": "answer=Technically yes, but it was partly self-interest", "target": "A2_REF_CONTRIB", "signal": "axis2_contribution"},
+      {"condition": "answer=No — I was too stretched myself", "target": "A2_REF_ENTITLE", "signal": "axis2_entitlement"},
+      {"condition": "answer=No, and I'm slightly uncomfortable sitting with that", "target": "A2_REF_ENTITLE", "signal": "axis2_entitlement"}
+    ]
+  },
+  {
+    "id": "A2_REF_CONTRIB",
+    "parentId": "A2_DEC2",
+    "type": "reflection",
+    "text": "You gave something today the ledger won't record. That kind of effort is what builds the actual texture of a team — it doesn't show up in metrics, but it compounds invisibly over time.",
+    "options": [],
+    "target": "BRIDGE_2_3",
+    "signal": null
+  },
+  {
+    "id": "A2_REF_ENTITLE",
+    "parentId": "A2_DEC2",
+    "type": "reflection",
+    "text": "It's worth noticing where the attention went today — toward what you received versus what you gave. That pull is completely normal. The fact that you're looking at it right now is actually the thing that matters.",
+    "options": [],
+    "target": "BRIDGE_2_3",
+    "signal": null
+  },
+  {
+    "id": "BRIDGE_2_3",
+    "parentId": null,
+    "type": "bridge",
+    "text": "One last thing. This one's less about what you did today, and more about who you actually saw.",
+    "options": [],
+    "target": "A3_OPEN",
+    "signal": null
+  },
+  {
+    "id": "A3_OPEN",
+    "parentId": "BRIDGE_2_3",
+    "type": "question",
+    "text": "Think about the most emotionally heavy moment of your day. Whose experience was in the frame when it happened?",
+    "options": [
+      "Mostly mine — I was the one carrying it",
+      "Mine and one other person's",
+      "The whole group or team affected",
+      "Honestly, someone else had it harder — that's what stayed with me"
+    ],
+    "target": "A3_DEC_OPEN",
+    "signal": null
+  },
+  {
+    "id": "A3_DEC_OPEN",
+    "parentId": "A3_OPEN",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Mostly mine — I was the one carrying it", "target": "A3_Q_SELF", "signal": "axis3_self"},
+      {"condition": "answer=Mine and one other person's", "target": "A3_Q_SELF", "signal": "axis3_self"},
+      {"condition": "answer=The whole group or team affected", "target": "A3_Q_OTHER", "signal": "axis3_altrocentric"},
+      {"condition": "answer=Honestly, someone else had it harder — that's what stayed with me", "target": "A3_Q_OTHER", "signal": "axis3_altrocentric"}
+    ]
+  },
+  {
+    "id": "A3_Q_SELF",
+    "parentId": "A3_DEC_OPEN",
+    "type": "question",
+    "text": "That's fair — when you're carrying something, it's hard to widen the lens. Was there a moment today where you noticed someone else struggling, even briefly?",
+    "options": [
+      "Yes, and I checked in with them",
+      "Yes, but I was too caught up to do anything about it",
+      "Not really — I was pretty deep in my own head",
+      "I don't think I picked up on it"
+    ],
+    "target": "A3_DEC_SELF",
+    "signal": null
+  },
+  {
+    "id": "A3_DEC_SELF",
+    "parentId": "A3_Q_SELF",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Yes, and I checked in with them", "target": "A3_Q2", "signal": "axis3_altrocentric"},
+      {"condition": "answer=Yes, but I was too caught up to do anything about it", "target": "A3_Q2", "signal": "axis3_self"},
+      {"condition": "answer=Not really — I was pretty deep in my own head", "target": "A3_Q2", "signal": "axis3_self"},
+      {"condition": "answer=I don't think I picked up on it", "target": "A3_Q2", "signal": "axis3_self"}
+    ]
+  },
+  {
+    "id": "A3_Q_OTHER",
+    "parentId": "A3_DEC_OPEN",
+    "type": "question",
+    "text": "You were paying attention to more than just yourself. Did that awareness actually change how you moved through the day?",
+    "options": [
+      "Yes — it put my own stuff in perspective",
+      "Somewhat — I felt it but didn't let it shift my focus",
+      "Not really, I noticed but didn't act on it",
+      "It made the day harder, honestly"
+    ],
+    "target": "A3_DEC_OTHER",
+    "signal": null
+  },
+  {
+    "id": "A3_DEC_OTHER",
+    "parentId": "A3_Q_OTHER",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Yes — it put my own stuff in perspective", "target": "A3_Q2", "signal": "axis3_altrocentric"},
+      {"condition": "answer=Somewhat — I felt it but didn't let it shift my focus", "target": "A3_Q2", "signal": "axis3_altrocentric"},
+      {"condition": "answer=Not really, I noticed but didn't act on it", "target": "A3_Q2", "signal": "axis3_self"},
+      {"condition": "answer=It made the day harder, honestly", "target": "A3_Q2", "signal": "axis3_self"}
+    ]
+  },
+  {
+    "id": "A3_Q2",
+    "parentId": null,
+    "type": "question",
+    "text": "If you had to name one person — anyone — who might have benefited from a bit more of your attention today, who comes to mind?",
+    "options": [
+      "Someone comes to mind immediately",
+      "Maybe someone, but I'm not sure I could've given more",
+      "No one — I think I was present where it mattered",
+      "I'm drawing a blank"
+    ],
+    "target": "A3_DEC2",
+    "signal": null
+  },
+  {
+    "id": "A3_DEC2",
+    "parentId": "A3_Q2",
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "answer=Someone comes to mind immediately", "target": "A3_REF_SELF", "signal": "axis3_altrocentric"},
+      {"condition": "answer=Maybe someone, but I'm not sure I could've given more", "target": "A3_REF_SELF", "signal": "axis3_altrocentric"},
+      {"condition": "answer=No one — I think I was present where it mattered", "target": "A3_REF_OTHER", "signal": "axis3_altrocentric"},
+      {"condition": "answer=I'm drawing a blank", "target": "A3_REF_SELF", "signal": "axis3_self"}
+    ]
+  },
+  {
+    "id": "A3_REF_SELF",
+    "parentId": "A3_DEC2",
+    "type": "reflection",
+    "text": "You were inside your own experience today. That's not a failure — it's honest. The question for tomorrow is a small one: is there one person whose day you might touch differently if you were looking just slightly outward?",
+    "options": [],
+    "target": "SUMMARY_DEC",
+    "signal": null
+  },
+  {
+    "id": "A3_REF_OTHER",
+    "parentId": "A3_DEC2",
+    "type": "reflection",
+    "text": "You were paying attention to more than just yourself today. That kind of peripheral awareness — noticing someone else's load while carrying your own — is rarer than it looks. It's what makes teams feel like teams, not just headcounts.",
+    "options": [],
+    "target": "SUMMARY_DEC",
+    "signal": null
+  },
+  {
+    "id": "SUMMARY_DEC",
+    "parentId": null,
+    "type": "decision",
+    "text": "",
+    "options": [],
+    "routing": [
+      {"condition": "axis1.dominant=internal", "target": "SUMMARY_STRONG"},
+      {"condition": "axis1.dominant=external", "target": "SUMMARY_GROWTH"}
+    ]
+  },
+  {
+    "id": "SUMMARY_STRONG",
+    "parentId": "SUMMARY_DEC",
+    "type": "summary",
+    "text": "Today you leaned {axis1.dominant} on agency, {axis2.dominant} on contribution, and {axis3.dominant} on radius of concern.\n\nYou navigated the day rather than waiting for it to be navigated for you. That orientation — keeping things in your own hands — is the foundation everything else builds on. Where you gave freely, it registered even if no one said so. Where your lens widened beyond yourself, it shaped what you actually did.\n\nOne thing to carry into tomorrow: the moments of agency you spotted today — what would it look like to find one more?",
+    "options": [],
+    "target": "END",
+    "signal": null
+  },
+  {
+    "id": "SUMMARY_GROWTH",
+    "parentId": "SUMMARY_DEC",
+    "type": "summary",
+    "text": "Today you leaned {axis1.dominant} on agency, {axis2.dominant} on contribution, and {axis3.dominant} on radius of concern.\n\nIt was a day where things felt outside your hands more than inside them. That happens — and recognising it is genuinely more useful than pretending otherwise. The practice isn't about forcing positivity. It's about getting slightly better at spotting the next available move, however small.\n\nOne thing to carry into tomorrow: somewhere in today, you did make a call. What was it, and what would you do with it differently?",
+    "options": [],
+    "target": "END",
+    "signal": null
+  },
+  {
+    "id": "END",
+    "parentId": null,
+    "type": "end",
+    "text": "That's it for today. See you tomorrow evening.",
+    "options": [],
+    "target": null,
+    "signal": null
+  }
+]
